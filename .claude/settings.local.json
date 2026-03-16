@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(tasklist:*)",
+      "Bash(npx create-next-app:*)",
+      "Bash(npx shadcn@latest init -d)",
+      "Bash(npx shadcn@latest add:*)",
+      "Bash(find:*)"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "enabledMcpjsonServers": [
+    "executeautomation-playwright-server",
+    "context7",
+    "next-devtools",
+    "nestjs-mcp",
+    "postgres",
+    "chrome-devtools",
+    "n8n-mcp"
+  ],
+  "enableAllProjectMcpServers": true
+}

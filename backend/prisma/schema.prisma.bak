@@ -1,0 +1,155 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id               String            @id @default(uuid()) @db.Uuid
+  name             String            @db.VarChar(255)
+  email            String            @unique @db.VarChar(255)
+  role             String            @db.VarChar(50)
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  password         String            @db.VarChar(255)
+  createdCases     Case[]            @relation("CreatedCases")
+  documentVersions DocumentVersion[] @relation("GeneratedByUser")
+
+  @@map("users")
+}
+
+model Client {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String   @db.VarChar(255)
+  documentId String   @map("document_id") @db.VarChar(50)
+  email      String   @db.VarChar(255)
+  phone      String   @db.VarChar(50)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  cases      Case[]
+
+  @@map("clients")
+}
+
+model Case {
+  id          String     @id @default(uuid()) @db.Uuid
+  clientId    String     @map("client_id") @db.Uuid
+  createdById String     @map("created_by_id") @db.Uuid
+  caseType    String     @map("case_type") @db.VarChar(100)
+  status      String     @db.VarChar(50)
+  title       String     @db.VarChar(500)
+  description String
+  contextJson Json?      @map("context_json")
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  caseFiles   CaseFile[]
+  client      Client     @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  createdBy   User       @relation("CreatedCases", fields: [createdById], references: [id])
+  documents   Document[]
+
+  @@index([clientId])
+  @@index([createdById])
+  @@index([status])
+  @@index([caseType])
+  @@map("cases")
+}
+
+model CaseFile {
+  id           String   @id @default(uuid()) @db.Uuid
+  caseId       String   @map("case_id") @db.Uuid
+  kind         String   @db.VarChar(50)
+  fileType     String   @map("file_type") @db.VarChar(100)
+  fileUrl      String   @map("file_url") @db.VarChar(1000)
+  originalName String   @map("original_name") @db.VarChar(500)
+  metadata     Json?
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  case         Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId])
+  @@index([kind])
+  @@map("case_files")
+}
+
+model Document {
+  id           String            @id @default(uuid()) @db.Uuid
+  caseId       String            @map("case_id") @db.Uuid
+  documentType String            @map("document_type") @db.VarChar(100)
+  title        String            @db.VarChar(500)
+  status       String            @db.VarChar(50)
+  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  versions     DocumentVersion[]
+  case         Case              @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId])
+  @@index([status])
+  @@map("documents")
+}
+
+model DocumentVersion {
+  id                String   @id @default(uuid()) @db.Uuid
+  documentId        String   @map("document_id") @db.Uuid
+  versionNumber     Int      @map("version_number")
+  fileUrl           String   @map("file_url") @db.VarChar(1000)
+  generatedBy       String   @map("generated_by") @db.VarChar(50)
+  generatedByUserId String?  @map("generated_by_user_id") @db.Uuid
+  stepName          String   @map("step_name") @db.VarChar(200)
+  metadata          Json?
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  document          Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  generatedByUser   User?    @relation("GeneratedByUser", fields: [generatedByUserId], references: [id])
+
+  @@index([documentId])
+  @@index([generatedByUserId])
+  @@map("document_versions")
+}
+
+model Fact {
+  id         String    @id @default(uuid()) @db.Uuid
+  caseId     String    @map("case_id") @db.Uuid
+  caseFileId String?   @map("case_file_id") @db.Uuid
+  content    String
+  type       String    @db.VarChar(50)
+  isRelevant Boolean   @default(true) @map("is_relevant")
+  order      Int
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  case       Case      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  caseFile   CaseFile? @relation(fields: [caseFileId], references: [id], onDelete: SetNull)
+
+  @@index([caseId])
+  @@index([caseFileId])
+  @@index([type])
+  @@map("facts")
+}
+
+model Note {
+  id        String   @id @default(uuid()) @db.Uuid
+  caseId    String   @map("case_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  content   String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  case      Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  user      User     @relation("CaseNotes", fields: [userId], references: [id])
+
+  @@index([caseId])
+  @@index([userId])
+  @@map("notes")
+}
+
+model TimelineEvent {
+  id          String   @id @default(uuid()) @db.Uuid
+  caseId      String   @map("case_id") @db.Uuid
+  type        String   @db.VarChar(100)
+  description String
+  metadata    Json?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  case        Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId])
+  @@index([type])
+  @@map("timeline_events")
+}

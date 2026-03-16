@@ -1,0 +1,18 @@
+# Dependencias
+node_modules
+/node_modules
+
+# Compilación
+/dist
+/build
+
+# Cobertura de tests
+/coverage
+
+# Prisma
+/prisma/migrations
+
+# Otros
+*.md
+.env
+.env.example

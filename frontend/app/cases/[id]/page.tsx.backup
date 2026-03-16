@@ -1,0 +1,245 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { MainLayout } from '@/components/layout/MainLayout';
+import { CaseTimeline } from '@/components/cases/CaseTimeline';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Skeleton } from '@/components/ui/skeleton';
+import { casesApi } from '@/lib/api/cases';
+import { caseFilesApi } from '@/lib/api/case-files';
+import { documentsApi } from '@/lib/api/documents';
+import { Case, CaseFile, Document } from '@/lib/types';
+import { toast } from 'sonner';
+import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
+import { Edit, User, Calendar, FileText, Upload } from 'lucide-react';
+
+export default function CaseDetailPage() {
+  const params = useParams();
+  const router = useRouter();
+  const [caseData, setCaseData] = useState<Case | null>(null);
+  const [caseFiles, setCaseFiles] = useState<CaseFile[]>([]);
+  const [documents, setDocuments] = useState<Document[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadCase();
+    loadCaseFiles();
+  }, [params.id]);
+
+  const loadCase = async () => {
+    try {
+      const data = await casesApi.getById(params.id as string);
+      setCaseData(data);
+
+      if (data.documents) {
+        setDocuments(data.documents);
+      }
+    } catch (error) {
+      toast.error('Error al cargar caso');
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loadCaseFiles = async () => {
+    try {
+      const data = await caseFilesApi.getAll(params.id as string);
+      setCaseFiles(data);
+    } catch (error) {
+      console.error('Error al cargar archivos:', error);
+    }
+  };
+
+  if (loading) {
+    return (
+      <MainLayout>
+        <div className="space-y-6">
+          <Skeleton className="h-12 w-64" />
+          <Skeleton className="h-96 w-full" />
+        </div>
+      </MainLayout>
+    );
+  }
+
+  if (!caseData) {
+    return (
+      <MainLayout>
+        <div className="text-center py-12">
+          <p className="text-muted-foreground">Caso no encontrado</p>
+        </div>
+      </MainLayout>
+    );
+  }
+
+  const allVersions = documents.flatMap(doc => doc.versions || []);
+
+  return (
+    <MainLayout>
+      <div className="space-y-6">
+        <div className="flex justify-between items-start">
+          <div>
+            <h1 className="text-3xl font-bold">{caseData.title}</h1>
+            <div className="flex gap-2 mt-2">
+              <Badge variant="outline">{caseData.caseType.replace('_', ' ')}</Badge>
+              <Badge>{caseData.status.replace('_', ' ')}</Badge>
+            </div>
+          </div>
+          <Button onClick={() => router.push(`/cases/${caseData.id}/edit`)}>
+            <Edit className="mr-2 h-4 w-4" />
+            Editar
+          </Button>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          <Card className="md:col-span-2">
+            <CardHeader>
+              <CardTitle>Descripción</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm">{caseData.description}</p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Información</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <div className="flex items-center gap-2 text-sm">
+                  <User className="h-4 w-4 text-muted-foreground" />
+                  <span className="font-medium">Cliente:</span>
+                </div>
+                {caseData.client && (
+                  <div className="mt-1 ml-6">
+                    <p className="text-sm">{caseData.client.name}</p>
+                    <p className="text-xs text-muted-foreground">{caseData.client.documentId}</p>
+                  </div>
+                )}
+              </div>
+              <Separator />
+              <div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Calendar className="h-4 w-4 text-muted-foreground" />
+                  <span className="font-medium">Fechas:</span>
+                </div>
+                <div className="mt-1 ml-6 space-y-1">
+                  <p className="text-xs text-muted-foreground">
+                    Creado: {format(new Date(caseData.createdAt), 'dd/MM/yyyy', { locale: es })}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Actualizado: {format(new Date(caseData.updatedAt), 'dd/MM/yyyy', { locale: es })}
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <Tabs defaultValue="timeline" className="space-y-4">
+          <TabsList>
+            <TabsTrigger value="timeline">Línea de Tiempo</TabsTrigger>
+            <TabsTrigger value="documents">Documentos ({documents.length})</TabsTrigger>
+            <TabsTrigger value="files">Archivos ({caseFiles.length})</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="timeline">
+            <Card>
+              <CardHeader>
+                <CardTitle>Línea de Tiempo</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CaseTimeline caseFiles={caseFiles} documentVersions={allVersions} />
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="documents">
+            <Card>
+              <CardHeader>
+                <div className="flex justify-between items-center">
+                  <CardTitle>Documentos</CardTitle>
+                  <Button size="sm">
+                    <FileText className="mr-2 h-4 w-4" />
+                    Nuevo Documento
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent>
+                {documents.length > 0 ? (
+                  <div className="space-y-3">
+                    {documents.map((doc) => (
+                      <div
+                        key={doc.id}
+                        className="flex justify-between items-center p-3 border rounded-lg hover:bg-muted/50"
+                      >
+                        <div>
+                          <p className="font-medium">{doc.title}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {doc.documentType} - {doc.versions?.length || 0} versiones
+                          </p>
+                        </div>
+                        <Badge variant="outline">{doc.status}</Badge>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-center text-muted-foreground py-6">
+                    No hay documentos asociados a este caso
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="files">
+            <Card>
+              <CardHeader>
+                <div className="flex justify-between items-center">
+                  <CardTitle>Archivos</CardTitle>
+                  <Button size="sm">
+                    <Upload className="mr-2 h-4 w-4" />
+                    Subir Archivo
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent>
+                {caseFiles.length > 0 ? (
+                  <div className="space-y-3">
+                    {caseFiles.map((file) => (
+                      <div
+                        key={file.id}
+                        className="flex justify-between items-center p-3 border rounded-lg hover:bg-muted/50"
+                      >
+                        <div>
+                          <p className="font-medium">{file.originalName}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {file.fileType} - {file.kind}
+                          </p>
+                        </div>
+                        <Badge variant="outline">
+                          {format(new Date(file.createdAt), 'dd/MM/yyyy', { locale: es })}
+                        </Badge>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-center text-muted-foreground py-6">
+                    No hay archivos asociados a este caso
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </MainLayout>
+  );
+}

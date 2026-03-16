@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de Usuario — WAIAS Portal de Abogados | insighty</title>
+  <style>
+    /* ============================================================
+       INSIGHTY — DESIGN SYSTEM FOR PDF-OPTIMIZED DOCUMENTATION
+       Color Palette:
+         Primary:   #FF7F6A (coral), #160333 (deep indigo)
+         Secondary: #7191E4 (periwinkle), #9D7EB8 (soft lavender)
+       ============================================================ */
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --coral: #FF7F6A;
+      --coral-light: #FFB5A8;
+      --coral-lighter: #FFF0ED;
+      --indigo: #160333;
+      --indigo-light: #2D1554;
+      --indigo-lighter: #F4F0F8;
+      --periwinkle: #7191E4;
+      --periwinkle-light: #A8BBF0;
+      --periwinkle-lighter: #EEF2FC;
+      --lavender: #9D7EB8;
+      --lavender-light: #C4AED5;
+      --lavender-lighter: #F5F0FA;
+
+      --text-primary: #160333;
+      --text-secondary: #4A3D5C;
+      --text-muted: #7B7189;
+      --text-light: #A89BB8;
+      --bg-white: #FFFFFF;
+      --bg-surface: #FAFAFE;
+      --bg-muted: #F5F3F8;
+      --border-light: #E8E4EE;
+      --border-medium: #D5CFE0;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    /* ── RESET & BASE ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 10.5pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      line-height: 1.7;
+      background: var(--bg-white);
+    }
+
+    /* ── PAGE STRUCTURE ─────────────────────────────────────── */
+    .page {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 20mm 22mm;
+      position: relative;
+    }
+
+    /* ── COVER PAGE ─────────────────────────────────────────── */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(160deg, var(--indigo) 0%, #2D1554 40%, #3A1F6E 100%);
+      color: white;
+      text-align: center;
+      padding: 40mm 30mm;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,127,106,0.15) 0%, transparent 70%);
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(113,145,228,0.12) 0%, transparent 70%);
+    }
+
+    .cover-logo {
+      width: 72px;
+      height: 72px;
+      background: var(--coral);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28pt;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 28px;
+      letter-spacing: -1px;
+      box-shadow: 0 8px 32px rgba(255,127,106,0.35);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-brand {
+      font-size: 14pt;
+      font-weight: 600;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover h1 {
+      font-size: 30pt;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-subtitle {
+      font-size: 15pt;
+      font-weight: 400;
+      color: var(--periwinkle-light);
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-product {
+      font-size: 13pt;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      padding: 10px 28px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px;
+      backdrop-filter: blur(4px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-meta {
+      position: absolute;
+      bottom: 30mm;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 9pt;
+      color: rgba(255,255,255,0.45);
+      z-index: 1;
+    }
+
+    .cover-meta strong { color: rgba(255,255,255,0.65); }
+
+    .cover-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--coral);
+      border-radius: 3px;
+      margin: 20px auto 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── TABLE OF CONTENTS ──────────────────────────────────── */
+    .toc {
+      padding: 24mm 22mm;
+    }
+
+    .toc-title {
+      font-size: 20pt;
+      font-weight: 800;
+      color: var(--indigo);
+      margin-bottom: 8px;
+    }
+
+    .toc-line {
+      width: 48px;
+      height: 3px;
+      background: var(--coral);
+      border-radius: 3px;
+      margin-bottom: 28px;
+    }
+
+    .toc-section {
+      margin-bottom: 20px;
+    }
+
+    .toc-section-title {
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      padding: 6px 0;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: color 0.15s;
+    }
+
+    .toc-item:hover { color: var(--coral); }
+
+    .toc-number {
+      font-weight: 700;
+      color: var(--coral);
+      min-width: 36px;
+      font-size: 10.5pt;
+    }
+
+    .toc-label {
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--border-medium);
+      margin: 0 8px;
+      min-width: 20px;
+    }
+
+    /* ── TYPOGRAPHY ─────────────────────────────────────────── */
+    h1 { font-size: 22pt; font-weight: 800; line-height: 1.2; color: var(--indigo); margin-bottom: 12px; }
+    h2 { font-size: 16pt; font-weight: 700; line-height: 1.3; color: var(--indigo); margin-top: 28px; margin-bottom: 10px; }
+    h3 { font-size: 13pt; font-weight: 700; line-height: 1.35; color: var(--indigo-light); margin-top: 20px; margin-bottom: 8px; }
+    h4 { font-size: 11pt; font-weight: 600; line-height: 1.4; color: var(--text-secondary); margin-top: 16px; margin-bottom: 6px; }
+
+    p { margin-bottom: 10px; }
+
+    /* ── SECTION HEADERS ────────────────────────────────────── */
+    .section-header {
+      padding: 16px 22mm;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-light) 100%);
+      color: white;
+      margin: 0 -22mm;
+      position: relative;
+    }
+
+    .section-header::after {
+      content: '';
+      position: absolute;
+      right: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(255,127,106,0.1);
+    }
+
+    .section-number {
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--coral);
+      margin-bottom: 4px;
+    }
+
+    .section-header h1 {
+      color: white;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-desc {
+      font-size: 10.5pt;
+      color: var(--periwinkle-light);
+      font-weight: 400;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── CARDS ──────────────────────────────────────────────── */
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card-highlight {
+      border-left: 4px solid var(--coral);
+      background: var(--coral-lighter);
+    }
+
+    .card-info {
+      border-left: 4px solid var(--periwinkle);
+      background: var(--periwinkle-lighter);
+    }
+
+    .card-tip {
+      border-left: 4px solid var(--lavender);
+      background: var(--lavender-lighter);
+    }
+
+    .card-warning {
+      border-left: 4px solid #E8A838;
+      background: #FFF8EC;
+    }
+
+    .card-label {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .card-highlight .card-label { color: var(--coral); }
+    .card-info .card-label { color: var(--periwinkle); }
+    .card-tip .card-label { color: var(--lavender); }
+    .card-warning .card-label { color: #C48820; }
+
+    /* ── FEATURE GRID ───────────────────────────────────────── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16pt;
+      margin-bottom: 10px;
+    }
+
+    .feature-icon.coral { background: var(--coral-lighter); color: var(--coral); }
+    .feature-icon.periwinkle { background: var(--periwinkle-lighter); color: var(--periwinkle); }
+    .feature-icon.lavender { background: var(--lavender-lighter); color: var(--lavender); }
+    .feature-icon.indigo { background: var(--indigo-lighter); color: var(--indigo); }
+
+    .feature-card h4 {
+      font-size: 10.5pt;
+      margin-top: 0;
+      margin-bottom: 4px;
+      color: var(--indigo);
+    }
+
+    .feature-card p {
+      font-size: 9.5pt;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* ── TABLES ─────────────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 12px 0;
+      font-size: 9.5pt;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    thead th {
+      background: var(--indigo);
+      color: white;
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    tbody td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) { background: var(--bg-surface); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* ── STEPS ──────────────────────────────────────────────── */
+    .steps {
+      counter-reset: step-counter;
+      margin: 14px 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .step {
+      counter-increment: step-counter;
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--coral), #FF9A89);
+      color: white;
+      font-weight: 700;
+      font-size: 10pt;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(255,127,106,0.25);
+    }
+
+    .step-content {
+      flex: 1;
+      padding-top: 4px;
+    }
+
+    .step-title {
+      font-weight: 600;
+      color: var(--indigo);
+      margin-bottom: 3px;
+    }
+
+    .step-desc {
+      font-size: 9.5pt;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ── BADGES ─────────────────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      font-size: 8pt;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .badge-coral { background: var(--coral-lighter); color: var(--coral); }
+    .badge-indigo { background: var(--indigo-lighter); color: var(--indigo); }
+    .badge-periwinkle { background: var(--periwinkle-lighter); color: var(--periwinkle); }
+    .badge-lavender { background: var(--lavender-lighter); color: var(--lavender); }
+    .badge-success { background: #E8F8EE; color: #1A8A4A; }
+    .badge-warning { background: #FFF3DD; color: #A87424; }
+    .badge-danger { background: #FEE8E8; color: #D43B3B; }
+
+    /* ── FLOW DIAGRAM ───────────────────────────────────────── */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .flow-step {
+      background: var(--periwinkle-lighter);
+      color: var(--periwinkle);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 9pt;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .flow-step.active {
+      background: var(--coral);
+      color: white;
+    }
+
+    .flow-arrow {
+      color: var(--text-light);
+      font-size: 11pt;
+    }
+
+    /* ── ARCHITECTURE DIAGRAM ───────────────────────────────── */
+    .arch-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .arch-box {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 9pt;
+      font-weight: 600;
+      text-align: center;
+      min-width: 100px;
+    }
+
+    .arch-box.primary { background: var(--coral); color: white; }
+    .arch-box.secondary { background: var(--periwinkle); color: white; }
+    .arch-box.tertiary { background: var(--lavender); color: white; }
+    .arch-box.neutral { background: var(--bg-muted); color: var(--text-secondary); border: 1px solid var(--border-light); }
+
+    .arch-arrow {
+      font-size: 14pt;
+      color: var(--text-light);
+    }
+
+    /* ── LAYOUT DIAGRAM ─────────────────────────────────────── */
+    .layout-diagram {
+      border: 2px solid var(--border-medium);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 14px 0;
+      font-size: 8.5pt;
+    }
+
+    .layout-header {
+      background: var(--indigo);
+      color: white;
+      padding: 8px 14px;
+      font-weight: 600;
+    }
+
+    .layout-body {
+      display: flex;
+      min-height: 140px;
+    }
+
+    .layout-sidebar {
+      width: 120px;
+      background: var(--bg-muted);
+      border-right: 1px solid var(--border-light);
+      padding: 10px;
+      font-size: 8pt;
+      color: var(--text-muted);
+    }
+
+    .layout-main {
+      flex: 1;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ── METRIC CARD ───────────────────────────────────── */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .metric-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .metric-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .metric-label {
+      font-size: 8.5pt;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 16pt;
+      font-weight: 800;
+      color: var(--indigo);
+      line-height: 1.1;
+    }
+
+    .metric-change {
+      font-size: 8pt;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .metric-change.up { color: #1A8A4A; }
+    .metric-change.down { color: #D43B3B; }
+
+    /* ── KANBAN DEMO ────────────────────────────────────────── */
+    .kanban-demo {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .kanban-col {
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 8pt;
+    }
+
+    .kanban-col-header {
+      font-weight: 700;
+      font-size: 8.5pt;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid;
+    }
+
+    .kanban-card-demo {
+      background: white;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-bottom: 4px;
+      font-size: 7.5pt;
+      color: var(--text-secondary);
+    }
+
+    /* ── KEY COMBINATION ────────────────────────────────────── */
+    kbd {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 8.5pt;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-medium);
+      border-radius: 4px;
+      padding: 2px 6px;
+      box-shadow: 0 1px 0 var(--border-medium);
+      color: var(--text-secondary);
+    }
+
+    /* ── INLINE CODE ────────────────────────────────────────── */
+    code {
+      font-family: var(--font-mono);
+      font-size: 9pt;
+      background: var(--bg-muted);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--indigo-light);
+    }
+
+    /* ── SEPARATOR ──────────────────────────────────────────── */
+    .separator {
+      height: 1px;
+      background: var(--border-light);
+      margin: 24px 0;
+    }
+
+    /* ── PROFILE CARDS ──────────────────────────────────────── */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .profile-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 9pt;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .profile-card .icon {
+      font-size: 16pt;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    .page-footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: var(--text-light);
+    }
+
+    .page-footer-brand {
+      font-weight: 700;
+      color: var(--coral);
+      letter-spacing: 1px;
+    }
+
+    /* ── UTILITY ────────────────────────────────────────────── */
+    .text-coral { color: var(--coral); }
+    .text-periwinkle { color: var(--periwinkle); }
+    .text-lavender { color: var(--lavender); }
+    .text-indigo { color: var(--indigo); }
+    .text-muted { color: var(--text-muted); }
+    .text-small { font-size: 9pt; }
+    .text-center { text-align: center; }
+    .font-bold { font-weight: 700; }
+    .mt-4 { margin-top: 16px; }
+    .mt-6 { margin-top: 24px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-4 { margin-bottom: 16px; }
+
+    /* ── PRINT STYLES ───────────────────────────────────────── */
+    @media print {
+      html { font-size: 10pt; }
+
+      .page {
+        padding: 15mm 18mm;
+        max-width: none;
+      }
+
+      .cover {
+        min-height: 0;
+        height: 100vh;
+        page-break-after: always;
+      }
+
+      .toc { page-break-after: always; }
+
+      .section-break { page-break-before: always; }
+
+      .no-break { page-break-inside: avoid; }
+
+      .section-header {
+        margin: 0 -18mm;
+        padding: 14px 18mm;
+      }
+
+      .page-footer { display: none; }
+
+      body { background: white; }
+
+      @page {
+        size: A4;
+        margin: 12mm 0;
+        @bottom-center {
+          content: counter(page);
+          font-family: 'Inter', sans-serif;
+          font-size: 9pt;
+          color: #7B7189;
+        }
+      }
+    }
+
+    /* ── SCREEN HELPERS ─────────────────────────────────────── */
+    @media screen {
+      .section-break {
+        margin-top: 40px;
+        padding-top: 0;
+        border-top: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================
+       COVER PAGE
+       ======================================================== -->
+  <div class="cover">
+    <div class="cover-logo">i.</div>
+    <div class="cover-brand">insighty</div>
+    <h1>Manual de Usuario</h1>
+    <div class="cover-divider"></div>
+    <div class="cover-subtitle">WAIAS &mdash; Portal de Abogados</div>
+    <div class="cover-product">Plataforma de Gestion Legal con Inteligencia Artificial y Flujos Human-in-the-Loop</div>
+    <div class="cover-meta">
+      <strong>Version 1.0</strong> &mdash; Marzo 2026<br>
+      Documento confidencial &mdash; insighty AI
+    </div>
+  </div>
+
+  <!-- ========================================================
+       TABLE OF CONTENTS
+       ======================================================== -->
+  <div class="toc section-break">
+    <div class="toc-title">Contenido</div>
+    <div class="toc-line"></div>
+
+    <div class="toc-section">
+      <div class="toc-section-title">Introduccion</div>
+      <a class="toc-item" href="#intro">
+        <span class="toc-number">1</span>
+        <span class="toc-label">Bienvenida y Descripcion General</span>
+        <span class="toc-dots"></span>
+      </a>
+      <a class="toc-item" href="#arch">
+        <span class="toc-number">2</span>
+        <span class="toc-label">Arquitectura y Flujo de Datos</span>
+        <span class="toc-dots"></span>
+      </a>
+    </div>
+
+    <div class="toc-section">
+      <div class="toc-section-title">Autenticacion</div>
+      <a class="toc-item" href="#auth">
+        <span class="toc-number">3</span>
+        <span class="toc-label">Registro e Inicio de Sesion</span>
+        <span class="toc-dots"></span>
+      </a>
+    </div>
+
+    <div class="toc-section">
+      <div class="toc-section-title">Modulo 1 &mdash; Dashboard</div>
+      <a class="toc-item" href="#dashboard">
+        <span class="toc-number">4</span>
+        <span class="toc-label">Panel Principal de Estadisticas</span>
+        <span class="toc-dots"></span>
+      </a>
+    </div>
+
+    <div class="toc-section">
+      <div class="toc-section-title">Modulo 2 &mdash; Clientes</div>
+      <a class="toc-item" href="#clients">
+        <span class="toc-number">5</span>
+        <span class="toc-label">Gestion de Clientes</span>
+        <span class="toc-dots"></span>
+      </a>
+    </div>
+
+    <div class="toc-section">
+      <div class="toc-section-title">Modulo 3 &mdash; Casos</div>
+      <a class="toc-item" href="#cases-overview">
+        <span class="toc-number">6</span>
+        <span class="toc-label">Gestion de Casos</span>
+        <span class="toc-dots"></span>
+      </a>
+      <a class="toc-item" href="#kanban">
+        <span class="toc-number">7</span>
+        <span class="toc-label">Tablero Kanban</span>
+        <span class="toc-dots"></span>
+      </a>
+      <a class="toc-item" href="#case-detail">
+        <span class="toc-number">8</span>
+        <span class="toc-label">Detalle del Caso</span>
+        <span class="toc-dots"></span>
+      </a>
+      <a class="toc-item" href="#case-files">
+        <span class="toc-number">9</span>
+        <span class="toc-label">Archivos del Caso</span>
+        <span class="toc-dots"></span>
+      </a>
+      <a class="toc-item" href="#facts">
+        <span class="toc-number">10</span>
+        <span class="toc-label">Base de Conocimiento &mdash; Hechos</span>
+        <span class="toc-dots"></span>
+      </a>
+      <a class="toc-item" href="#notes">
+        <span class="toc-number">11</span>
+        <span class="toc-label">Notas del Caso</span>
+        <span class="toc-dots"></span>
+      </a>
+      <a class="toc-item" href="#timeline">
+        <span class="toc-number">12</span>
+        <span class="toc-label">Linea de Tiempo</span>
+        <span class="toc-dots"></span>
+      </a>
+    </div>
+
+    <div class="toc-section">
+      <div class="toc-section-title">Modulo 4 &mdash; Documentos con IA</div>
+      <a class="toc-item" href="#ai-docs">
+        <span class="toc-number">13</span>
+        <span class="toc-label">Generacion de Documentos con IA</span>
+        <span class="toc-dots"></span>
+      </a>
+      <a class="toc-item" href="#doc-review">
+        <span class="toc-number">14</span>
+        <span class="toc-label">Revision y Versionamiento</span>
+        <span class="toc-dots"></span>
+      </a>
+      <a class="toc-item" href="#notifications">
+        <span class="toc-number">15</span>
+        <span class="toc-label">Notificaciones en Tiempo Real</span>
+        <span class="toc-dots"></span>
+      </a>
+    </div>
+
+    <div class="toc-section">
+      <div class="toc-section-title">Referencia</div>
+      <a class="toc-item" href="#shortcuts">
+        <span class="toc-number">16</span>
+        <span class="toc-label">Atajos de Teclado y Accesibilidad</span>
+        <span class="toc-dots"></span>
+      </a>
+      <a class="toc-item" href="#faq">
+        <span class="toc-number">17</span>
+        <span class="toc-label">Preguntas Frecuentes</span>
+        <span class="toc-dots"></span>
+      </a>
+      <a class="toc-item" href="#glossary">
+        <span class="toc-number">18</span>
+        <span class="toc-label">Glosario de Terminos</span>
+        <span class="toc-dots"></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       1. BIENVENIDA
+       ======================================================== -->
+  <div class="page section-break" id="intro">
+    <div class="section-header">
+      <div class="section-number">Capitulo 1</div>
+      <h1>Bienvenida y Descripcion General</h1>
+      <div class="section-desc">Conozca la plataforma de gestion legal con inteligencia artificial</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>
+        <strong>WAIAS &mdash; Portal de Abogados</strong> es una plataforma desarrollada por <strong class="text-coral">insighty</strong> que integra inteligencia artificial al ejercicio legal colombiano. La plataforma permite a abogados y asistentes legales gestionar clientes, administrar casos, subir evidencia y generar documentos juridicos con ayuda de IA mediante un flujo <em>human-in-the-loop</em>.
+      </p>
+
+      <div class="card card-highlight no-break">
+        <div class="card-label">Mision</div>
+        <p style="margin:0">Potenciar la gestion legal mediante inteligencia artificial que reduce tiempos de redaccion, mejora la calidad de los documentos juridicos y mantiene al abogado en control de cada decision.</p>
+      </div>
+
+      <h2>Modulos principales</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card no-break">
+          <div class="feature-icon coral">&#128202;</div>
+          <h4>Dashboard</h4>
+          <p>Panel de control con estadisticas en tiempo real: total de clientes, casos activos, cerrados y tendencias mensuales con graficas interactivas.</p>
+        </div>
+        <div class="feature-card no-break">
+          <div class="feature-icon periwinkle">&#128101;</div>
+          <h4>Gestion de Clientes</h4>
+          <p>Registro y administracion de clientes con documento de identidad, datos de contacto y vinculacion directa a sus casos legales.</p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card no-break">
+          <div class="feature-icon lavender">&#9878;</div>
+          <h4>Gestion de Casos</h4>
+          <p>Administracion completa del ciclo de vida de casos legales: archivos, hechos, notas, linea de tiempo, documentos y tablero Kanban visual.</p>
+        </div>
+        <div class="feature-card no-break">
+          <div class="feature-icon indigo">&#129302;</div>
+          <h4>Documentos con IA</h4>
+          <p>Generacion automatizada de documentos juridicos (tutelas, derechos de peticion, demandas) con revision de calidad, sugerencias y versionamiento.</p>
+        </div>
+      </div>
+
+      <h2>Requisitos</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Requisito</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Navegador</strong></td>
+            <td>Chrome 90+, Firefox 88+, Safari 14+, Edge 90+</td>
+          </tr>
+          <tr>
+            <td><strong>Conexion</strong></td>
+            <td>Internet estable (notificaciones en tiempo real via SSE)</td>
+          </tr>
+          <tr>
+            <td><strong>Cuenta</strong></td>
+            <td>Cuenta registrada con rol asignado (admin, abogada o asistente)</td>
+          </tr>
+          <tr>
+            <td><strong>Dispositivo</strong></td>
+            <td>Computador, tablet o celular (interfaz 100% responsiva)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       2. ARQUITECTURA
+       ======================================================== -->
+  <div class="page section-break" id="arch">
+    <div class="section-header">
+      <div class="section-number">Capitulo 2</div>
+      <h1>Arquitectura y Flujo de Datos</h1>
+      <div class="section-desc">Como se comunican los componentes del sistema</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>La plataforma conecta un frontend moderno con un backend API robusto, almacenamiento en la nube y un motor de automatizacion con IA.</p>
+
+      <h3>Diagrama de componentes</h3>
+
+      <div class="arch-diagram no-break">
+        <div class="arch-box neutral">Navegador<br><span class="text-small text-muted">Next.js</span></div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-box neutral">Nginx<br><span style="font-size:7.5pt;opacity:0.8;">Proxy</span></div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-box primary">NestJS<br><span style="font-size:7.5pt;opacity:0.8;">API Backend</span></div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-box secondary">n8n<br><span style="font-size:7.5pt;opacity:0.8;">Orquestador IA</span></div>
+      </div>
+
+      <div class="arch-diagram no-break" style="margin-top: -4px;">
+        <div class="arch-box primary" style="min-width: 120px;">NestJS</div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-box neutral">PostgreSQL<br><span class="text-small text-muted">Base de datos</span></div>
+        <div style="width: 40px;"></div>
+        <div class="arch-box primary" style="min-width: 120px;">NestJS</div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-box tertiary">AWS S3<br><span style="font-size:7.5pt;opacity:0.8;">Archivos</span></div>
+      </div>
+
+      <h3>Flujo human-in-the-loop</h3>
+
+      <div class="flow">
+        <div class="flow-step">Subir archivos</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step">Registrar hechos</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step active">Solicitar borrador IA</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step">n8n + OpenAI</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step active">Revision del abogado</div>
+      </div>
+
+      <p>El flujo <strong>human-in-the-loop</strong> garantiza que la IA genera borradores, pero el abogado siempre tiene la ultima palabra. El documento solo se considera final despues de la revision humana.</p>
+
+      <h3>Almacenamiento de datos</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Dato</th>
+            <th>Ubicacion</th>
+            <th>Proposito</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Casos, clientes, hechos, notas</td>
+            <td>PostgreSQL</td>
+            <td>Modelo relacional principal</td>
+          </tr>
+          <tr>
+            <td>Archivos del caso (PDF, audio, imagenes)</td>
+            <td>AWS S3</td>
+            <td>Almacenamiento de archivos en la nube</td>
+          </tr>
+          <tr>
+            <td>Documentos generados</td>
+            <td>AWS S3 + PostgreSQL</td>
+            <td>Archivo en S3, metadatos en BD</td>
+          </tr>
+          <tr>
+            <td>Notificaciones</td>
+            <td>PostgreSQL + SSE</td>
+            <td>Persistencia + streaming en tiempo real</td>
+          </tr>
+          <tr>
+            <td>Token de sesion</td>
+            <td>localStorage del navegador</td>
+            <td>Autenticacion JWT</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       3. AUTENTICACION
+       ======================================================== -->
+  <div class="page section-break" id="auth">
+    <div class="section-header">
+      <div class="section-number">Capitulo 3</div>
+      <h1>Registro e Inicio de Sesion</h1>
+      <div class="section-desc">Acceso seguro a la plataforma con autenticacion JWT</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <h3>Registro de cuenta</h3>
+
+      <p>Para crear una cuenta nueva, complete el formulario de registro con los siguientes campos:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Campo</th>
+            <th>Descripcion</th>
+            <th>Requerido</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nombre completo</strong></td>
+            <td>Nombre del usuario en la plataforma</td>
+            <td>Si</td>
+          </tr>
+          <tr>
+            <td><strong>Correo electronico</strong></td>
+            <td>Direccion de email unica para el acceso</td>
+            <td>Si</td>
+          </tr>
+          <tr>
+            <td><strong>Contrasena</strong></td>
+            <td>Minimo 6 caracteres (se almacena encriptada con bcrypt)</td>
+            <td>Si</td>
+          </tr>
+          <tr>
+            <td><strong>Rol</strong></td>
+            <td>Seleccione: Admin, Abogada o Asistente</td>
+            <td>Si</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Roles del sistema</h3>
+
+      <div class="profile-grid">
+        <div class="profile-card no-break"><span class="icon">&#128187;</span>Admin<br><span class="text-small text-muted">Acceso total</span></div>
+        <div class="profile-card no-break"><span class="icon">&#9878;</span>Abogada<br><span class="text-small text-muted">Casos y documentos</span></div>
+        <div class="profile-card no-break"><span class="icon">&#128196;</span>Asistente<br><span class="text-small text-muted">Soporte operativo</span></div>
+      </div>
+
+      <h3>Inicio de sesion</h3>
+
+      <ol class="steps">
+        <li class="step no-break">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <div class="step-title">Ingrese sus credenciales</div>
+            <div class="step-desc">Escriba su correo electronico y contrasena en el formulario de inicio de sesion.</div>
+          </div>
+        </li>
+        <li class="step no-break">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <div class="step-title">Autenticacion automatica</div>
+            <div class="step-desc">El sistema valida sus credenciales y genera un token JWT con vigencia de 7 dias.</div>
+          </div>
+        </li>
+        <li class="step no-break">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <div class="step-title">Acceso al dashboard</div>
+            <div class="step-desc">Al autenticarse correctamente, sera redirigido al panel principal con sus estadisticas y casos recientes.</div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="card card-info no-break">
+        <div class="card-label">Seguridad</div>
+        <p style="margin:0;">Las contrasenas se almacenan encriptadas con bcrypt. El token JWT se guarda en el navegador y se incluye automaticamente en cada solicitud. La sesion expira automaticamente despues de 7 dias de inactividad.</p>
+      </div>
+
+      <h3>Cerrar sesion</h3>
+      <p>Para cerrar sesion, haga clic en su nombre en la esquina superior derecha y seleccione <strong>"Cerrar sesion"</strong>. El token se eliminara del navegador y sera redirigido a la pantalla de inicio de sesion.</p>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       4. DASHBOARD
+       ======================================================== -->
+  <div class="page section-break" id="dashboard">
+    <div class="section-header">
+      <div class="section-number">Capitulo 4</div>
+      <h1>Dashboard &mdash; Panel Principal</h1>
+      <div class="section-desc">Vista general de la actividad del despacho legal</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>El dashboard es la pantalla principal de la plataforma. Presenta un resumen ejecutivo de la actividad legal con metricas clave, graficas de tendencias y acceso rapido a los casos recientes.</p>
+
+      <h3>Tarjetas de estadisticas</h3>
+
+      <div class="metric-grid-4 no-break">
+        <div class="metric-card" style="text-align:center;">
+          <div class="metric-label">Total Clientes</div>
+          <div class="metric-value text-indigo">48</div>
+          <div class="metric-change up">+12%</div>
+        </div>
+        <div class="metric-card" style="text-align:center;">
+          <div class="metric-label">Total Casos</div>
+          <div class="metric-value text-periwinkle">127</div>
+          <div class="metric-change up">+8%</div>
+        </div>
+        <div class="metric-card" style="text-align:center;">
+          <div class="metric-label">Casos Activos</div>
+          <div class="metric-value text-coral">34</div>
+          <div class="metric-change up">+5%</div>
+        </div>
+        <div class="metric-card" style="text-align:center;">
+          <div class="metric-label">Casos Cerrados</div>
+          <div class="metric-value text-lavender">93</div>
+          <div class="metric-change up">+3%</div>
+        </div>
+      </div>
+
+      <p class="text-small text-muted"><em>Cada tarjeta muestra la variacion porcentual respecto al periodo anterior.</em></p>
+
+      <h3>Filtro por rango de fechas</h3>
+      <p>Seleccione el rango temporal para ajustar todas las metricas y graficas del dashboard:</p>
+
+      <div class="flow">
+        <div class="flow-step">7 dias</div>
+        <div class="flow-step active">1 mes</div>
+        <div class="flow-step">3 meses</div>
+        <div class="flow-step">1 ano</div>
+        <div class="flow-step">Todo</div>
+      </div>
+
+      <h3>Graficas disponibles</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Grafica</th>
+            <th>Tipo</th>
+            <th>Que muestra</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Casos por tipo</strong></td>
+            <td>Barras agrupadas</td>
+            <td>Distribucion de casos por tipo (tutela, derecho de peticion, etc.) y estado</td>
+          </tr>
+          <tr>
+            <td><strong>Tendencia de 6 meses</strong></td>
+            <td>Lineas</td>
+            <td>Evolucion mensual de casos creados, activos y cerrados</td>
+          </tr>
+          <tr>
+            <td><strong>Distribucion por tipo</strong></td>
+            <td>Barras de progreso</td>
+            <td>Porcentaje de casos por cada tipo legal con conteo</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Casos recientes</h3>
+      <p>En la parte inferior del dashboard se muestran los <strong>5 casos mas recientes</strong> con su titulo, descripcion, fecha de creacion y estado. Haga clic en cualquier caso para navegar directamente a su detalle.</p>
+
+      <div class="card card-tip no-break">
+        <div class="card-label">Consejo</div>
+        <p style="margin:0;">Use el dashboard como punto de partida diario para revisar el estado general del despacho. Las graficas de tendencia le ayudan a identificar periodos de alta carga y planificar recursos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       5. CLIENTES
+       ======================================================== -->
+  <div class="page section-break" id="clients">
+    <div class="section-header">
+      <div class="section-number">Capitulo 5</div>
+      <h1>Gestion de Clientes</h1>
+      <div class="section-desc">Registro y administracion de los clientes del despacho</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>El modulo de clientes permite registrar y administrar la informacion de las personas que recurren al despacho legal. Cada cliente puede tener multiples casos vinculados.</p>
+
+      <h3>Crear un nuevo cliente</h3>
+
+      <ol class="steps">
+        <li class="step no-break">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <div class="step-title">Navegar a Clientes</div>
+            <div class="step-desc">En la barra lateral, haga clic en <strong>"Clientes"</strong>. Se mostrara la lista de clientes existentes.</div>
+          </div>
+        </li>
+        <li class="step no-break">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <div class="step-title">Hacer clic en "Nuevo Cliente"</div>
+            <div class="step-desc">En la parte superior derecha, presione el boton <strong>"Nuevo Cliente"</strong> para abrir el formulario de creacion.</div>
+          </div>
+        </li>
+        <li class="step no-break">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <div class="step-title">Completar el formulario</div>
+            <div class="step-desc">Diligencie los datos del cliente: nombre completo, numero de documento, correo electronico y telefono.</div>
+          </div>
+        </li>
+        <li class="step no-break">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <div class="step-title">Guardar</div>
+            <div class="step-desc">Haga clic en <strong>"Guardar"</strong>. El cliente aparecera inmediatamente en la lista.</div>
+          </div>
+        </li>
+      </ol>
+
+      <h3>Datos del cliente</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Campo</th>
+            <th>Descripcion</th>
+            <th>Requerido</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nombre</strong></td>
+            <td>Nombre completo del cliente</td>
+            <td>Si</td>
+          </tr>
+          <tr>
+            <td><strong>Documento de identidad</strong></td>
+            <td>Cedula de ciudadania u otro documento</td>
+            <td>Si</td>
+          </tr>
+          <tr>
+            <td><strong>Correo electronico</strong></td>
+            <td>Email de contacto del cliente</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td><strong>Telefono</strong></td>
+            <td>Numero de contacto</td>
+            <td>No</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Detalle del cliente</h3>
+      <p>Al hacer clic en un cliente de la lista, se muestra su ficha completa con todos los datos de contacto y la lista de <strong>casos vinculados</strong>. Desde esta vista puede:</p>
+
+      <ul style="margin: 6px 0 0 16px; line-height: 2;">
+        <li><strong>Editar</strong> los datos del cliente</li>
+        <li><strong>Crear un nuevo caso</strong> directamente vinculado al cliente</li>
+        <li><strong>Ver cualquier caso</strong> haciendo clic en su titulo</li>
+        <li><strong>Eliminar</strong> el cliente (si no tiene casos asociados)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       6. GESTION DE CASOS
+       ======================================================== -->
+  <div class="page section-break" id="cases-overview">
+    <div class="section-header">
+      <div class="section-number">Capitulo 6</div>
+      <h1>Gestion de Casos</h1>
+      <div class="section-desc">Ciclo de vida completo de los casos legales</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>El modulo de casos es el nucleo de la plataforma. Cada caso legal agrupa archivos, hechos, notas, documentos generados y una linea de tiempo de eventos.</p>
+
+      <h3>Crear un nuevo caso</h3>
+
+      <ol class="steps">
+        <li class="step no-break">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <div class="step-title">Navegar a Casos</div>
+            <div class="step-desc">En la barra lateral, haga clic en <strong>"Casos"</strong>.</div>
+          </div>
+        </li>
+        <li class="step no-break">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <div class="step-title">Hacer clic en "Nuevo Caso"</div>
+            <div class="step-desc">Presione el boton en la esquina superior derecha para abrir el formulario.</div>
+          </div>
+        </li>
+        <li class="step no-break">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <div class="step-title">Completar la informacion</div>
+            <div class="step-desc">Seleccione el cliente, tipo de caso, titulo, descripcion y etiquetas opcionales.</div>
+          </div>
+        </li>
+        <li class="step no-break">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <div class="step-title">Guardar</div>
+            <div class="step-desc">El caso se creara con estado <strong>"Intake"</strong> (recepcion). Podra cambiar el estado desde el tablero Kanban o el detalle del caso.</div>
+          </div>
+        </li>
+      </ol>
+
+      <h3>Tipos de caso</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Color</th>
+            <th>Descripcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tutela</strong></td>
+            <td><span class="badge badge-lavender">Morado</span></td>
+            <td>Accion de tutela para proteccion de derechos fundamentales</td>
+          </tr>
+          <tr>
+            <td><strong>Derecho de Peticion</strong></td>
+            <td><span class="badge badge-periwinkle">Azul</span></td>
+            <td>Solicitud formal ante entidad publica o privada</td>
+          </tr>
+          <tr>
+            <td><strong>Accion Popular</strong></td>
+            <td><span class="badge badge-coral">Naranja</span></td>
+            <td>Accion para proteccion de derechos colectivos</td>
+          </tr>
+          <tr>
+            <td><strong>Otros</strong></td>
+            <td><span class="badge badge-indigo">Gris</span></td>
+            <td>Otros tipos de procesos legales</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Estados del caso</h3>
+
+      <div class="flow">
+        <div class="flow-step" style="background:#f1f5f9;color:#64748b;">Intake</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step" style="background:#dbeafe;color:#2563eb;">En Proceso</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step" style="background:#fef3c7;color:#d97706;">En Revision</div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="flow-step" style="background:#dcfce7;color:#16a34a;">Cerrado</div>
+      </div>
+
+      <h3>Busqueda y filtros</h3>
+      <p>La lista de casos ofrece herramientas para encontrar rapidamente lo que necesita:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Herramienta</th>
+            <th>Descripcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Barra de busqueda</strong></td>
+            <td>Busca por titulo o descripcion del caso. Presione <kbd>Enter</kbd> para ejecutar.</td>
+          </tr>
+          <tr>
+            <td><strong>Filtro por estado</strong></td>
+            <td>Seleccione: Intake, En Proceso, En Revision o Cerrado</td>
+          </tr>
+          <tr>
+            <td><strong>Filtro por tipo</strong></td>
+            <td>Seleccione: Tutela, Derecho de Peticion, Accion Popular u Otros</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card card-info no-break">
+        <div class="card-label">Vista alternativa</div>
+        <p style="margin:0;">Ademas de la lista, puede visualizar todos sus casos en un <strong>tablero Kanban</strong> interactivo. Use el boton "Tablero Kanban" en la barra lateral o el enlace en la parte superior de la lista de casos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       7. KANBAN
+       ======================================================== -->
+  <div class="page section-break" id="kanban">
+    <div class="section-header">
+      <div class="section-number">Capitulo 7</div>
+      <h1>Tablero Kanban</h1>
+      <div class="section-desc">Vista visual de arrastrar y soltar para gestionar estados</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>El tablero Kanban presenta todos los casos organizados en columnas segun su estado. Puede <strong>arrastrar y soltar</strong> tarjetas entre columnas para actualizar el estado de un caso de forma instantanea.</p>
+
+      <h3>Columnas del tablero</h3>
+
+      <div class="kanban-demo no-break">
+        <div class="kanban-col" style="background:#f8fafc;">
+          <div class="kanban-col-header" style="color:#64748b;border-color:#94a3b8;">Intake</div>
+          <div class="kanban-card-demo">Tutela EPS Sanitas</div>
+          <div class="kanban-card-demo">Peticion Alcaldia</div>
+        </div>
+        <div class="kanban-col" style="background:#eff6ff;">
+          <div class="kanban-col-header" style="color:#2563eb;border-color:#3b82f6;">En Proceso</div>
+          <div class="kanban-card-demo">Demanda Colpensiones</div>
+        </div>
+        <div class="kanban-col" style="background:#fffbeb;">
+          <div class="kanban-col-header" style="color:#d97706;border-color:#f59e0b;">En Revision</div>
+          <div class="kanban-card-demo">Accion Popular Rio</div>
+        </div>
+        <div class="kanban-col" style="background:#f0fdf4;">
+          <div class="kanban-col-header" style="color:#16a34a;border-color:#22c55e;">Cerrado</div>
+          <div class="kanban-card-demo">Tutela Hospital</div>
+          <div class="kanban-card-demo">Peticion DIAN</div>
+        </div>
+      </div>
+
+      <h3>Como usar el tablero</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Accion</th>
+            <th>Como hacerlo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mover un caso</strong></td>
+            <td>Haga clic y mantenga presionada la tarjeta del caso, arrastrela hasta la columna de destino y sueltela.</td>
+          </tr>
+          <tr>
+            <td><strong>Abrir el detalle</strong></td>
+            <td>Haga clic en el titulo de la tarjeta para navegar al detalle completo del caso.</td>
+          </tr>
+          <tr>
+            <td><strong>Filtrar por tipo</strong></td>
+            <td>Use el selector de tipo de caso en la parte superior para mostrar solo un tipo especifico.</td>
+          </tr>
+          <tr>
+            <td><strong>Filtrar por cliente</strong></td>
+            <td>Use el selector de cliente para ver solo los casos de un cliente especifico.</td>
+          </tr>
+          <tr>
+            <td><strong>Cambiar a lista</strong></td>
+            <td>Haga clic en "Vista Lista" para volver a la vista de tabla.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card card-tip no-break">
+        <div class="card-label">Actualizacion optimista</div>
+        <p style="margin:0;">Al arrastrar una tarjeta, el cambio de estado se refleja inmediatamente en la interfaz. Si ocurre un error al guardar, la tarjeta regresara automaticamente a su posicion original y se mostrara una notificacion de error.</p>
+      </div>
+
+      <h3>Informacion en cada tarjeta</h3>
+      <p>Cada tarjeta del Kanban muestra:</p>
+      <ul style="margin: 6px 0 0 16px; line-height: 2;">
+        <li><strong>Tipo de caso</strong> con indicador de color</li>
+        <li><strong>Titulo</strong> del caso (maximo 2 lineas)</li>
+        <li><strong>Descripcion</strong> resumida (maximo 2 lineas)</li>
+        <li><strong>Etiquetas</strong> de color (maximo 2 visibles + contador de adicionales)</li>
+        <li><strong>Nombre del cliente</strong> y fecha de creacion</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       8. DETALLE DEL CASO
+       ======================================================== -->
+  <div class="page section-break" id="case-detail">
+    <div class="section-header">
+      <div class="section-number">Capitulo 8</div>
+      <h1>Detalle del Caso</h1>
+      <div class="section-desc">Vista completa con todas las herramientas de gestion</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>Al abrir un caso, se muestra una vista detallada con toda la informacion y herramientas organizadas en pestanas.</p>
+
+      <h3>Encabezado del caso</h3>
+      <p>En la parte superior se muestra:</p>
+      <ul style="margin: 6px 0 0 16px; line-height: 2;">
+        <li><strong>Titulo</strong> del caso</li>
+        <li><strong>Tipo</strong> con badge de color</li>
+        <li><strong>Estado</strong> con badge de color</li>
+        <li><strong>Etiquetas</strong> asignadas (editables)</li>
+        <li>Botones de accion: <strong>Redactar Documento</strong>, <strong>Exportar PDF</strong>, <strong>Editar</strong></li>
+      </ul>
+
+      <h3>Tarjetas de resumen rapido</h3>
+
+      <div class="metric-grid-4 no-break">
+        <div class="metric-card" style="text-align:center;">
+          <div class="metric-label">Hechos relevantes</div>
+          <div class="metric-value text-periwinkle">12</div>
+        </div>
+        <div class="metric-card" style="text-align:center;">
+          <div class="metric-label">Notas</div>
+          <div class="metric-value text-lavender">5</div>
+        </div>
+        <div class="metric-card" style="text-align:center;">
+          <div class="metric-label">Documentos</div>
+          <div class="metric-value text-coral">3</div>
+        </div>
+        <div class="metric-card" style="text-align:center;">
+          <div class="metric-label">Eventos</div>
+          <div class="metric-value text-indigo">8</div>
+        </div>
+      </div>
+
+      <h3>Pestanas del caso</h3>
+
+      <div class="flow">
+        <div class="flow-step active">Archivos</div>
+        <div class="flow-step">Documentos</div>
+        <div class="flow-step">Hechos</div>
+        <div class="flow-step">Notas</div>
+        <div class="flow-step">Timeline</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Pestana</th>
+            <th>Contenido</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Archivos</strong></td>
+            <td>Subida de archivos al caso (PDF, audio, imagenes, etc.) con zona de arrastrar y soltar</td>
+          </tr>
+          <tr>
+            <td><strong>Documentos</strong></td>
+            <td>Documentos legales generados por IA con estado y acceso al detalle de versiones</td>
+          </tr>
+          <tr>
+            <td><strong>Hechos</strong></td>
+            <td>Base de conocimiento con hechos categorizados y marcados como relevantes</td>
+          </tr>
+          <tr>
+            <td><strong>Notas</strong></td>
+            <td>Muro de notas estilo sticky notes con colores y edicion en linea</td>
+          </tr>
+          <tr>
+            <td><strong>Timeline</strong></td>
+            <td>Linea de tiempo unificada con eventos del caso, archivos subidos y versiones de documentos</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Exportar a PDF</h3>
+      <p>El boton <strong>"Exportar PDF"</strong> abre un dialogo donde puede seleccionar que secciones incluir en el documento exportado:</p>
+      <ul style="margin: 6px 0 0 16px; line-height: 2;">
+        <li>Informacion del caso</li>
+        <li>Datos del cliente</li>
+        <li>Hechos relevantes (tabla)</li>
+        <li>Linea de tiempo (tabla)</li>
+        <li>Notas (tabla)</li>
+        <li>Documentos (tabla)</li>
+      </ul>
+      <p>El PDF generado incluye encabezado con logo de WAIAS, paginacion automatica y fecha de generacion.</p>
+
+      <h3>Sistema de etiquetas</h3>
+      <p>Cada caso puede tener multiples <strong>etiquetas de color</strong> para facilitar la organizacion. Desde el detalle del caso puede crear nuevas etiquetas con nombre y color personalizado (12 colores disponibles), asignarlas o eliminarlas.</p>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       9. ARCHIVOS DEL CASO
+       ======================================================== -->
+  <div class="page section-break" id="case-files">
+    <div class="section-header">
+      <div class="section-number">Capitulo 9</div>
+      <h1>Archivos del Caso</h1>
+      <div class="section-desc">Subida y organizacion de evidencia y documentos de soporte</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>La pestana de archivos permite subir toda la evidencia y documentacion de soporte necesaria para el caso. Estos archivos son la base que utiliza la IA para generar los documentos juridicos.</p>
+
+      <h3>Subir archivos</h3>
+
+      <div class="card card-highlight no-break">
+        <div class="card-label">Zona de carga</div>
+        <p style="margin:0;">Arrastre archivos directamente sobre la zona de carga, o haga clic para seleccionarlos desde su computador. Puede subir hasta <strong>10 archivos simultaneamente</strong>. Cada archivo muestra una barra de progreso individual.</p>
+      </div>
+
+      <h3>Tipos de archivo soportados</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Categoria</th>
+            <th>Tipos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Documentos</strong></td>
+            <td>PDF, carta, documento de soporte, acta, contrato, factura</td>
+          </tr>
+          <tr>
+            <td><strong>Audio</strong></td>
+            <td>Audio general, grabacion de llamada</td>
+          </tr>
+          <tr>
+            <td><strong>Imagenes</strong></td>
+            <td>Imagen general, fotografia</td>
+          </tr>
+          <tr>
+            <td><strong>Medicos</strong></td>
+            <td>Historia clinica</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Clasificacion de archivos</h3>
+
+      <div class="feature-grid">
+        <div class="feature-card no-break">
+          <h4 style="color: var(--periwinkle);">Archivos de entrada (Input)</h4>
+          <p>Archivos subidos por el usuario como evidencia del caso. Son los que la IA analizara para generar documentos.</p>
+        </div>
+        <div class="feature-card no-break">
+          <h4 style="color: var(--lavender);">Artefactos (Artifact)</h4>
+          <p>Archivos generados por la IA a partir de los inputs: transcripciones, OCR, resumenes y analisis automaticos.</p>
+        </div>
+      </div>
+
+      <h3>Gestion de archivos</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Accion</th>
+            <th>Descripcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Filtrar por tipo</strong></td>
+            <td>Use el selector para ver solo un tipo de archivo especifico (PDF, audio, imagen, etc.)</td>
+          </tr>
+          <tr>
+            <td><strong>Vista previa</strong></td>
+            <td>Cada archivo muestra una tarjeta con nombre, tipo, tamano y fecha de carga</td>
+          </tr>
+          <tr>
+            <td><strong>Eliminar</strong></td>
+            <td>Elimine archivos individuales que ya no sean necesarios</td>
+          </tr>
+          <tr>
+            <td><strong>Limpiar completados</strong></td>
+            <td>Despues de subir multiples archivos, use "Limpiar completados" para limpiar la cola de carga</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card card-warning no-break">
+        <div class="card-label">Importante</div>
+        <p style="margin:0;">Los archivos de entrada son fundamentales para la generacion de documentos con IA. Suba toda la evidencia relevante <strong>antes</strong> de solicitar un borrador. La calidad del documento generado depende directamente de la calidad y completitud de la evidencia subida.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       10. HECHOS
+       ======================================================== -->
+  <div class="page section-break" id="facts">
+    <div class="section-header">
+      <div class="section-number">Capitulo 10</div>
+      <h1>Base de Conocimiento &mdash; Hechos</h1>
+      <div class="section-desc">Hechos estructurados extraidos de la evidencia del caso</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>La base de conocimiento organiza los hechos relevantes del caso en categorias. Estos hechos son utilizados por la IA como contexto para generar documentos juridicos mas precisos.</p>
+
+      <h3>Tipos de hechos</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Color</th>
+            <th>Descripcion</th>
+            <th>Ejemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hecho</strong></td>
+            <td><span class="badge badge-periwinkle">Azul</span></td>
+            <td>Evento o circunstancia factica</td>
+            <td>"El paciente fue atendido el 15 de enero"</td>
+          </tr>
+          <tr>
+            <td><strong>Fecha</strong></td>
+            <td><span class="badge badge-lavender">Morado</span></td>
+            <td>Fecha o periodo relevante</td>
+            <td>"Plazo de respuesta: 10 dias habiles"</td>
+          </tr>
+          <tr>
+            <td><strong>Nombre</strong></td>
+            <td><span class="badge badge-success">Verde</span></td>
+            <td>Persona, entidad o lugar</td>
+            <td>"EPS Sanitas - sede Kennedy"</td>
+          </tr>
+          <tr>
+            <td><strong>Pretension</strong></td>
+            <td><span class="badge badge-coral">Naranja</span></td>
+            <td>Solicitud o peticion del caso</td>
+            <td>"Se solicita cirugia de urgencia"</td>
+          </tr>
+          <tr>
+            <td><strong>Contexto</strong></td>
+            <td><span class="badge badge-indigo">Gris</span></td>
+            <td>Informacion de fondo</td>
+            <td>"Paciente con diagnostico de cancer"</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Gestion de hechos</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Accion</th>
+            <th>Descripcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Crear hecho</strong></td>
+            <td>Haga clic en "Agregar hecho" y complete: tipo, contenido y relevancia</td>
+          </tr>
+          <tr>
+            <td><strong>Marcar relevancia</strong></td>
+            <td>Los hechos marcados como relevantes (estrella) son enviados a la IA como contexto prioritario</td>
+          </tr>
+          <tr>
+            <td><strong>Vincular a archivo</strong></td>
+            <td>Opcionalmente vincule un hecho a un archivo especifico del caso</td>
+          </tr>
+          <tr>
+            <td><strong>Filtrar por tipo</strong></td>
+            <td>Use el selector para ver solo hechos de un tipo especifico</td>
+          </tr>
+          <tr>
+            <td><strong>Editar / Eliminar</strong></td>
+            <td>Modifique o elimine hechos existentes segun sea necesario</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card card-tip no-break">
+        <div class="card-label">Consejo</div>
+        <p style="margin:0;">Marque como <strong>relevantes</strong> unicamente los hechos que deben aparecer en el documento juridico. La IA usa solo los hechos relevantes para generar el borrador, lo que mejora la precision y reduce informacion innecesaria.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       11. NOTAS
+       ======================================================== -->
+  <div class="page section-break" id="notes">
+    <div class="section-header">
+      <div class="section-number">Capitulo 11</div>
+      <h1>Notas del Caso</h1>
+      <div class="section-desc">Anotaciones colaborativas con interfaz de notas adhesivas</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>Las notas permiten agregar observaciones, recordatorios y comentarios sobre el caso. Se presentan con una interfaz visual de <strong>notas adhesivas</strong> (sticky notes) con colores aleatorios y efecto de rotacion.</p>
+
+      <h3>Caracteristicas</h3>
+
+      <div class="feature-grid">
+        <div class="feature-card no-break">
+          <div class="feature-icon coral">&#128221;</div>
+          <h4>Notas con color</h4>
+          <p>Cada nota se muestra con un color aleatorio (amarillo, rosa, azul, verde, morado, naranja) y un efecto de rotacion sutil que se endereza al pasar el cursor.</p>
+        </div>
+        <div class="feature-card no-break">
+          <div class="feature-icon periwinkle">&#128100;</div>
+          <h4>Autor identificado</h4>
+          <p>Cada nota muestra el avatar con las iniciales del autor y la fecha de creacion. Solo el autor puede editar o eliminar sus propias notas.</p>
+        </div>
+      </div>
+
+      <h3>Operaciones</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Accion</th>
+            <th>Descripcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Crear nota</strong></td>
+            <td>Haga clic en "Agregar nota", escriba el contenido y guarde</td>
+          </tr>
+          <tr>
+            <td><strong>Editar nota</strong></td>
+            <td>Solo disponible para notas propias. Haga clic en el icono de edicion para modificar el contenido en linea.</td>
+          </tr>
+          <tr>
+            <td><strong>Eliminar nota</strong></td>
+            <td>Solo disponible para notas propias. Confirme la eliminacion en el dialogo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       12. TIMELINE
+       ======================================================== -->
+  <div class="page section-break" id="timeline">
+    <div class="section-header">
+      <div class="section-number">Capitulo 12</div>
+      <h1>Linea de Tiempo</h1>
+      <div class="section-desc">Cronologia unificada de todos los eventos del caso</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>La linea de tiempo presenta una vista cronologica unificada que combina tres fuentes de eventos: archivos subidos, versiones de documentos y eventos manuales registrados por el usuario.</p>
+
+      <h3>Tipos de eventos</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Icono</th>
+            <th>Color</th>
+            <th>Descripcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Audiencia</strong></td>
+            <td>Martillo</td>
+            <td>Morado</td>
+            <td>Audiencia judicial programada o realizada</td>
+          </tr>
+          <tr>
+            <td><strong>Notificacion</strong></td>
+            <td>Campana</td>
+            <td>Azul</td>
+            <td>Notificacion judicial recibida</td>
+          </tr>
+          <tr>
+            <td><strong>Presentacion</strong></td>
+            <td>Documento</td>
+            <td>Verde</td>
+            <td>Presentacion de documento ante despacho</td>
+          </tr>
+          <tr>
+            <td><strong>Resolucion</strong></td>
+            <td>Check</td>
+            <td>Indigo</td>
+            <td>Resolucion o auto emitido</td>
+          </tr>
+          <tr>
+            <td><strong>Recurso</strong></td>
+            <td>Balanza</td>
+            <td>Naranja</td>
+            <td>Recurso de reposicion o apelacion</td>
+          </tr>
+          <tr>
+            <td><strong>Sentencia</strong></td>
+            <td>Martillo</td>
+            <td>Gris</td>
+            <td>Sentencia judicial emitida</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Funcionalidades</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Accion</th>
+            <th>Descripcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Agregar evento</strong></td>
+            <td>Haga clic en "Agregar evento" y complete: tipo, fecha, descripcion y metadatos opcionales</td>
+          </tr>
+          <tr>
+            <td><strong>Filtrar por tipo</strong></td>
+            <td>Seleccione una categoria de evento para filtrar la linea de tiempo</td>
+          </tr>
+          <tr>
+            <td><strong>Expandir metadatos</strong></td>
+            <td>Haga clic en un evento para expandir el acordeon con informacion adicional</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card card-info no-break">
+        <div class="card-label">Vista unificada</div>
+        <p style="margin:0;">La linea de tiempo integra automaticamente los archivos subidos y las versiones de documentos generados, ademas de los eventos manuales. Esto le ofrece una vista completa de la historia del caso en orden cronologico descendente.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       13. GENERACION DE DOCUMENTOS CON IA
+       ======================================================== -->
+  <div class="page section-break" id="ai-docs">
+    <div class="section-header">
+      <div class="section-number">Capitulo 13</div>
+      <h1>Generacion de Documentos con IA</h1>
+      <div class="section-desc">Flujo human-in-the-loop para redaccion de documentos juridicos</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>La generacion de documentos con IA es la funcionalidad central de WAIAS. El sistema analiza la evidencia del caso (archivos, hechos y notas) y genera un borrador de documento juridico que el abogado revisa y aprueba.</p>
+
+      <h3>Tipos de documentos generables</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Descripcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Tutela</strong></td><td>Accion de tutela para proteccion de derechos fundamentales</td></tr>
+          <tr><td><strong>Derecho de Peticion</strong></td><td>Solicitud formal ante entidad</td></tr>
+          <tr><td><strong>Acta de Conciliacion</strong></td><td>Documento de acuerdo entre partes</td></tr>
+          <tr><td><strong>Demanda Ejecutiva</strong></td><td>Demanda para cobro de obligaciones</td></tr>
+          <tr><td><strong>Demanda Ordinaria Administrativa</strong></td><td>Demanda ante jurisdiccion administrativa</td></tr>
+          <tr><td><strong>Demanda Ordinaria Civil</strong></td><td>Demanda ante jurisdiccion civil ordinaria</td></tr>
+          <tr><td><strong>Denuncia Penal</strong></td><td>Denuncia ante autoridad competente</td></tr>
+          <tr><td><strong>Anexo</strong></td><td>Documento complementario de soporte</td></tr>
+          <tr><td><strong>Otros</strong></td><td>Documentos juridicos de otro tipo</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Flujo de generacion</h3>
+
+      <ol class="steps">
+        <li class="step no-break">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <div class="step-title">Preparar el caso</div>
+            <div class="step-desc">Suba los archivos de evidencia, registre los hechos relevantes y agregue notas con observaciones importantes.</div>
+          </div>
+        </li>
+        <li class="step no-break">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <div class="step-title">Solicitar el borrador</div>
+            <div class="step-desc">Desde el detalle del caso, haga clic en <strong>"Redactar Documento"</strong>. Se abrira un dialogo mostrando un resumen de los recursos disponibles.</div>
+          </div>
+        </li>
+        <li class="step no-break">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <div class="step-title">Configurar la solicitud</div>
+            <div class="step-desc">Seleccione el tipo de documento, agregue comentarios opcionales y confirme que todo esta listo marcando la casilla de verificacion.</div>
+          </div>
+        </li>
+        <li class="step no-break">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <div class="step-title">Esperar la generacion</div>
+            <div class="step-desc">El sistema envia el contexto del caso al motor de IA (n8n + OpenAI). Puede continuar trabajando &mdash; recibira una <strong>notificacion en tiempo real</strong> cuando el documento este listo.</div>
+          </div>
+        </li>
+        <li class="step no-break">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <div class="step-title">Revisar el resultado</div>
+            <div class="step-desc">Al recibir la notificacion, revise el analisis de calidad con el estado del documento, hallazgos, riesgos juridicos y recomendaciones.</div>
+          </div>
+        </li>
+      </ol>
+
+      <h3>Dialogo de solicitud</h3>
+      <p>Al hacer clic en "Redactar Documento", el dialogo muestra:</p>
+
+      <div class="feature-grid">
+        <div class="feature-card no-break">
+          <h4>Resumen de recursos</h4>
+          <ul style="margin:4px 0 0 14px; line-height:1.8; font-size:9.5pt; color:var(--text-secondary);">
+            <li>Cantidad de archivos de entrada</li>
+            <li>Cantidad de hechos relevantes</li>
+            <li>Cantidad de notas registradas</li>
+          </ul>
+        </div>
+        <div class="feature-card no-break">
+          <h4>Configuracion</h4>
+          <ul style="margin:4px 0 0 14px; line-height:1.8; font-size:9.5pt; color:var(--text-secondary);">
+            <li>Selector de tipo de documento (9 opciones)</li>
+            <li>Campo de comentarios adicionales</li>
+            <li>Casilla de confirmacion obligatoria</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card card-warning no-break">
+        <div class="card-label">Importante</div>
+        <p style="margin:0;">Si el caso no tiene archivos, hechos ni notas, el dialogo mostrara una advertencia indicando que no hay recursos disponibles. Se recomienda subir al menos la evidencia basica antes de solicitar un borrador.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       14. REVISION Y VERSIONAMIENTO
+       ======================================================== -->
+  <div class="page section-break" id="doc-review">
+    <div class="section-header">
+      <div class="section-number">Capitulo 14</div>
+      <h1>Revision y Versionamiento</h1>
+      <div class="section-desc">Seguimiento de versiones y progreso de documentos generados</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>Cada documento generado tiene un ciclo de vida con multiples versiones y un pipeline de progreso. El detalle del documento ofrece tres pestanas para gestionar su evolucion.</p>
+
+      <h3>Pestanas del documento</h3>
+
+      <div class="flow">
+        <div class="flow-step active">Progreso</div>
+        <div class="flow-step">Historial de Versiones</div>
+        <div class="flow-step">Sugerencias</div>
+      </div>
+
+      <h3>Pipeline de progreso</h3>
+      <p>Cada documento atraviesa 7 etapas en su ciclo de vida:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Etapa</th>
+            <th>Descripcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Recopilacion de Hechos</strong></td><td>Recoleccion de evidencia y datos del caso</td></tr>
+          <tr><td>2</td><td><strong>Analisis Juridico</strong></td><td>Analisis legal de los hechos y evidencia</td></tr>
+          <tr><td>3</td><td><strong>Redaccion Inicial</strong></td><td>Generacion del primer borrador por IA</td></tr>
+          <tr><td>4</td><td><strong>Revision Abogado</strong></td><td>Revision humana del borrador</td></tr>
+          <tr><td>5</td><td><strong>Refinamiento IA</strong></td><td>Ajustes automaticos basados en feedback</td></tr>
+          <tr><td>6</td><td><strong>Revision Final</strong></td><td>Ultima revision antes de aprobacion</td></tr>
+          <tr><td>7</td><td><strong>Aprobado</strong></td><td>Documento finalizado y aprobado</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Historial de versiones</h3>
+      <p>Cada generacion o edicion crea una nueva version del documento. El historial muestra:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Campo</th>
+            <th>Descripcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Numero de version</strong></td>
+            <td>Secuencial (v1, v2, v3...)</td>
+          </tr>
+          <tr>
+            <td><strong>Generado por</strong></td>
+            <td><span class="badge badge-periwinkle">IA</span>, <span class="badge badge-coral">Humano</span> o <span class="badge badge-indigo">Sistema</span></td>
+          </tr>
+          <tr>
+            <td><strong>Etapa</strong></td>
+            <td>En que paso del pipeline se genero esta version</td>
+          </tr>
+          <tr>
+            <td><strong>Descargar</strong></td>
+            <td>Boton para descargar el archivo de la version desde S3</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Panel de sugerencias de la IA</h3>
+      <p>Cuando la IA genera un documento, puede incluir sugerencias agrupadas en secciones:</p>
+
+      <div class="feature-grid">
+        <div class="feature-card no-break">
+          <h4 style="color:#d97706;">Advertencias</h4>
+          <p>Posibles problemas detectados en el documento que requieren atencion del abogado.</p>
+        </div>
+        <div class="feature-card no-break">
+          <h4 style="color:var(--periwinkle);">Siguientes Pasos</h4>
+          <p>Recomendaciones de acciones a tomar despues de la generacion del documento.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card no-break">
+          <h4 style="color:var(--lavender);">Mejoras Sugeridas</h4>
+          <p>Sugerencias para fortalecer el contenido juridico del documento.</p>
+        </div>
+        <div class="feature-card no-break">
+          <h4 style="color:#16a34a;">Fundamentos Juridicos</h4>
+          <p>Jurisprudencia y normativa aplicable identificada automaticamente por la IA.</p>
+        </div>
+      </div>
+
+      <h3>Feedback al documento</h3>
+      <p>Use el boton <strong>"Dar Feedback"</strong> para enviar observaciones sobre el documento generado. Este feedback puede ser procesado por la IA para generar una version mejorada.</p>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       15. NOTIFICACIONES
+       ======================================================== -->
+  <div class="page section-break" id="notifications">
+    <div class="section-header">
+      <div class="section-number">Capitulo 15</div>
+      <h1>Notificaciones en Tiempo Real</h1>
+      <div class="section-desc">Sistema de alertas via SSE para eventos importantes</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <p>WAIAS utiliza <strong>Server-Sent Events (SSE)</strong> para enviar notificaciones en tiempo real directamente a su navegador. Las notificaciones aparecen automaticamente sin necesidad de recargar la pagina.</p>
+
+      <h3>Acceso a las notificaciones</h3>
+      <p>El icono de campana en la barra superior muestra un <strong>badge rojo</strong> con el numero de notificaciones sin leer (maximo "9+"). Haga clic para abrir el panel de notificaciones.</p>
+
+      <h3>Tipos de notificacion</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Color</th>
+            <th>Cuando se genera</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Documento completado</strong></td>
+            <td><span class="badge badge-success">Verde</span></td>
+            <td>La IA termino de generar un borrador de documento</td>
+          </tr>
+          <tr>
+            <td><strong>Documento fallido</strong></td>
+            <td><span class="badge badge-danger">Rojo</span></td>
+            <td>Ocurrio un error durante la generacion del documento</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Analisis detallado de documento completado</h3>
+      <p>Al hacer clic en una notificacion de documento completado, se abre un dialogo con el analisis completo de la IA:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Seccion</th>
+            <th>Descripcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Estado</strong></td>
+            <td><span class="badge badge-success">APTO</span> &nbsp; <span class="badge badge-warning">APTO CON OBSERVACIONES</span> &nbsp; <span class="badge badge-danger">NO APTO</span></td>
+          </tr>
+          <tr>
+            <td><strong>Riesgo juridico</strong></td>
+            <td>Evaluacion del nivel de riesgo legal del documento</td>
+          </tr>
+          <tr>
+            <td><strong>Hallazgos</strong></td>
+            <td>Lista de observaciones con severidad (ALTA / MEDIA / BAJA), seccion y descripcion</td>
+          </tr>
+          <tr>
+            <td><strong>Campos faltantes</strong></td>
+            <td>Datos que no pudieron ser completados automaticamente</td>
+          </tr>
+          <tr>
+            <td><strong>Variables no reemplazadas</strong></td>
+            <td>Campos placeholder que requieren edicion manual</td>
+          </tr>
+          <tr>
+            <td><strong>Recomendacion final</strong></td>
+            <td>Sugerencia general de la IA sobre los siguientes pasos</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Acciones disponibles</h3>
+
+      <div class="feature-grid">
+        <div class="feature-card no-break" style="text-align:center;">
+          <div style="display:inline-block; background:var(--coral); color:white; padding:6px 18px; border-radius:100px; font-size:9.5pt; font-weight:600;">Corregir Automaticamente</div>
+          <p class="mt-4">Solicita a la IA que corrija automaticamente los hallazgos detectados</p>
+        </div>
+        <div class="feature-card no-break" style="text-align:center;">
+          <div style="display:inline-block; background:var(--periwinkle); color:white; padding:6px 18px; border-radius:100px; font-size:9.5pt; font-weight:600;">Editar Documento</div>
+          <p class="mt-4">Abre el documento para edicion manual por el abogado</p>
+        </div>
+      </div>
+
+      <h3>Gestion de notificaciones</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Accion</th>
+            <th>Descripcion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Marcar como leida</strong></td>
+            <td>Haga clic en una notificacion individual para marcarla como leida</td>
+          </tr>
+          <tr>
+            <td><strong>Marcar todas como leidas</strong></td>
+            <td>Use la opcion superior del panel para limpiar todas las notificaciones</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card card-info no-break">
+        <div class="card-label">Toast automatico</div>
+        <p style="margin:0;">Cuando llega una nueva notificacion, aparece automaticamente un <strong>toast</strong> (alerta flotante) en la esquina de la pantalla con un boton de accion rapida para ver el detalle, sin importar en que pagina se encuentre.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       16. ATAJOS DE TECLADO
+       ======================================================== -->
+  <div class="page section-break" id="shortcuts">
+    <div class="section-header">
+      <div class="section-number">Capitulo 16</div>
+      <h1>Atajos de Teclado y Accesibilidad</h1>
+      <div class="section-desc">Navegacion eficiente y soporte para todos los usuarios</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <h3>Atajos globales</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Atajo</th>
+            <th>Accion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>K</kbd> / <kbd>Cmd</kbd> + <kbd>K</kbd></td>
+            <td>Abrir la paleta de comandos (busqueda global)</td>
+          </tr>
+          <tr>
+            <td><kbd>Escape</kbd></td>
+            <td>Cerrar dialogo, panel o paleta de comandos abierto</td>
+          </tr>
+          <tr>
+            <td><kbd>Tab</kbd></td>
+            <td>Navegar entre elementos interactivos</td>
+          </tr>
+          <tr>
+            <td><kbd>Enter</kbd></td>
+            <td>Ejecutar busqueda en la barra de busqueda de casos</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Paleta de comandos</h3>
+      <p>La paleta de comandos (<kbd>Ctrl</kbd> + <kbd>K</kbd>) permite buscar rapidamente en toda la plataforma:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Categoria</th>
+            <th>Que busca</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Casos</strong></td><td>Titulo y descripcion de casos</td></tr>
+          <tr><td><strong>Clientes</strong></td><td>Nombre y documento de clientes</td></tr>
+          <tr><td><strong>Documentos</strong></td><td>Titulo de documentos generados</td></tr>
+          <tr><td><strong>Hechos</strong></td><td>Contenido de hechos registrados</td></tr>
+          <tr><td><strong>Notas</strong></td><td>Contenido de notas del caso</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Accesibilidad</h3>
+
+      <div class="feature-grid">
+        <div class="feature-card no-break">
+          <h4>Modo claro / oscuro</h4>
+          <p>La interfaz soporta ambos modos de visualizacion. Use el boton de alternancia (sol/luna) en la barra superior.</p>
+        </div>
+        <div class="feature-card no-break">
+          <h4>Navegacion por teclado</h4>
+          <p>Todos los elementos interactivos son accesibles mediante teclado con indicadores de foco visibles.</p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card no-break">
+          <h4>Diseno responsivo</h4>
+          <p>La interfaz se adapta a computadores, tablets y celulares. La barra lateral se convierte en panel deslizable en dispositivos moviles.</p>
+        </div>
+        <div class="feature-card no-break">
+          <h4>Drag & Drop accesible</h4>
+          <p>El tablero Kanban utiliza dnd-kit con sensor de puntero, soportando tanto mouse como pantallas tactiles.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       17. FAQ
+       ======================================================== -->
+  <div class="page section-break" id="faq">
+    <div class="section-header">
+      <div class="section-number">Capitulo 17</div>
+      <h1>Preguntas Frecuentes</h1>
+      <div class="section-desc">Respuestas a las dudas mas comunes</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+
+      <div class="card no-break mb-4">
+        <h4 style="margin-top:0; color:var(--coral);">La IA no genera el documento o tarda mucho</h4>
+        <p>La generacion de documentos depende de la comunicacion con el motor de IA (n8n + OpenAI). Verifique su conexion a internet. Si el problema persiste, revise que el caso tenga al menos archivos de entrada subidos. El proceso puede tomar entre 30 segundos y varios minutos dependiendo de la complejidad del caso.</p>
+      </div>
+
+      <div class="card no-break mb-4">
+        <h4 style="margin-top:0; color:var(--coral);">No recibo la notificacion del documento generado</h4>
+        <p>Las notificaciones se envian via SSE (Server-Sent Events). Asegurese de que la pagina este abierta en su navegador. Si cerro la pestana, al volver a abrirla vera la notificacion en el panel de campana. Si no aparece, verifique el estado del documento directamente en la pestana "Documentos" del caso.</p>
+      </div>
+
+      <div class="card no-break mb-4">
+        <h4 style="margin-top:0; color:var(--coral);">No puedo arrastrar las tarjetas en el Kanban</h4>
+        <p>El arrastre requiere un movimiento minimo de 8 pixeles para activarse (esto evita movimientos accidentales). Haga clic, mantenga presionado y arrastre con un movimiento firme. En dispositivos tactiles, use un toque prolongado seguido de arrastre.</p>
+      </div>
+
+      <div class="card no-break mb-4">
+        <h4 style="margin-top:0; color:var(--coral);">El documento generado tiene campos sin completar</h4>
+        <p>Cuando la IA no encuentra informacion suficiente en la evidencia, deja campos placeholder marcados. El analisis de calidad los lista como "campos faltantes" y "variables no reemplazadas". Complete estos campos manualmente o suba evidencia adicional y solicite una nueva generacion.</p>
+      </div>
+
+      <div class="card no-break mb-4">
+        <h4 style="margin-top:0; color:var(--coral);">No puedo eliminar un cliente</h4>
+        <p>Los clientes con casos asociados no pueden eliminarse directamente. Primero debe eliminar o reasignar todos los casos del cliente. Esta restriccion protege la integridad de los datos legales.</p>
+      </div>
+
+      <div class="card no-break mb-4">
+        <h4 style="margin-top:0; color:var(--coral);">Mi sesion expiro</h4>
+        <p>Los tokens de autenticacion tienen una vigencia de 7 dias. Al expirar, sera redirigido a la pantalla de inicio de sesion. Ingrese sus credenciales nuevamente para obtener un nuevo token. Su informacion y casos se conservan intactos.</p>
+      </div>
+
+      <div class="card no-break mb-4">
+        <h4 style="margin-top:0; color:var(--coral);">La paleta de comandos no funciona</h4>
+        <p>Asegurese de presionar <kbd>Ctrl</kbd> + <kbd>K</kbd> (Windows/Linux) o <kbd>Cmd</kbd> + <kbd>K</kbd> (Mac). La paleta no se activa si un campo de texto tiene el foco. Haga clic fuera de cualquier input y vuelva a intentar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       18. GLOSARIO
+       ======================================================== -->
+  <div class="page section-break" id="glossary">
+    <div class="section-header">
+      <div class="section-number">Capitulo 18</div>
+      <h1>Glosario de Terminos</h1>
+      <div class="section-desc">Definiciones de los terminos usados en la plataforma</div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%;">Termino</th>
+            <th>Definicion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Human-in-the-Loop</strong></td>
+            <td>Flujo de trabajo donde la IA genera un borrador pero un humano (el abogado) revisa, aprueba o corrige antes de considerarlo final.</td>
+          </tr>
+          <tr>
+            <td><strong>Caso</strong></td>
+            <td>Unidad principal de trabajo en la plataforma. Representa un proceso legal con sus archivos, hechos, documentos y linea de tiempo.</td>
+          </tr>
+          <tr>
+            <td><strong>Hecho</strong></td>
+            <td>Informacion factica extraida de la evidencia del caso. Se clasifica por tipo (hecho, fecha, nombre, pretension, contexto) y relevancia.</td>
+          </tr>
+          <tr>
+            <td><strong>Borrador</strong></td>
+            <td>Documento juridico generado por la IA como primera version, pendiente de revision por el abogado.</td>
+          </tr>
+          <tr>
+            <td><strong>Version</strong></td>
+            <td>Cada iteracion de un documento generado. Puede ser creada por IA, un humano o el sistema.</td>
+          </tr>
+          <tr>
+            <td><strong>Intake</strong></td>
+            <td>Estado inicial de un caso cuando se recibe y se esta recopilando la informacion basica.</td>
+          </tr>
+          <tr>
+            <td><strong>Kanban</strong></td>
+            <td>Metodologia visual de gestion que organiza casos en columnas por estado, permitiendo moverlos mediante arrastrar y soltar.</td>
+          </tr>
+          <tr>
+            <td><strong>SSE (Server-Sent Events)</strong></td>
+            <td>Tecnologia de comunicacion en tiempo real donde el servidor envia eventos al navegador automaticamente (notificaciones).</td>
+          </tr>
+          <tr>
+            <td><strong>JWT (JSON Web Token)</strong></td>
+            <td>Estandar de autenticacion que permite verificar la identidad del usuario en cada solicitud sin necesidad de sesiones en el servidor.</td>
+          </tr>
+          <tr>
+            <td><strong>n8n</strong></td>
+            <td>Motor de automatizacion que orquesta los flujos de trabajo de IA, conectando la plataforma con los modelos de OpenAI.</td>
+          </tr>
+          <tr>
+            <td><strong>S3</strong></td>
+            <td>Servicio de almacenamiento de Amazon Web Services utilizado para guardar archivos del caso y documentos generados.</td>
+          </tr>
+          <tr>
+            <td><strong>Tutela</strong></td>
+            <td>Accion constitucional colombiana para la proteccion inmediata de derechos fundamentales vulnerados o amenazados.</td>
+          </tr>
+          <tr>
+            <td><strong>Derecho de Peticion</strong></td>
+            <td>Derecho fundamental colombiano que permite a cualquier persona presentar solicitudes respetuosas ante autoridades publicas o privadas.</td>
+          </tr>
+          <tr>
+            <td><strong>Pipeline de progreso</strong></td>
+            <td>Secuencia de 7 etapas que un documento atraviesa desde la recopilacion de hechos hasta su aprobacion final.</td>
+          </tr>
+          <tr>
+            <td><strong>Artefacto</strong></td>
+            <td>Archivo generado automaticamente por la IA a partir de un archivo de entrada (transcripcion, OCR, resumen, analisis).</td>
+          </tr>
+          <tr>
+            <td><strong>Paleta de comandos</strong></td>
+            <td>Herramienta de busqueda global activada con Ctrl+K que permite encontrar rapidamente casos, clientes, documentos, hechos y notas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       BACK COVER
+       ======================================================== -->
+  <div class="cover section-break" style="min-height: 50vh;">
+    <div class="cover-logo">i.</div>
+    <div class="cover-brand">insighty</div>
+    <div class="cover-divider"></div>
+    <p style="color: var(--periwinkle-light); font-size: 11pt; max-width: 400px; position: relative; z-index: 1;">
+      Potenciamos el ejercicio legal con inteligencia artificial.
+    </p>
+    <div style="margin-top: 30px; position: relative; z-index: 1;">
+      <p style="color: rgba(255,255,255,0.5); font-size: 9pt;">
+        insighty AI &mdash; Todos los derechos reservados<br>
+        Marzo 2026 &mdash; Version 1.0
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>
